@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% from "business/macros.html" import token %}
+{% block content %}
+    <a class="back" href="/projects">Все проекты</a>
+    <header class="page-head">
+        <div>
+            <p class="eyebrow">ПРОЕКТ № {{ project.id }} · {{ project.company }}</p>
+            <h1>{{ project.title }}</h1>
+        </div>
+        <span class="badge large-badge">{{ project_stages[project.stage] }}</span>
+    </header>
+    <div class="steps">{% for k,label in project_stages.items() %}<span class="{{ 'current' if k==project.stage }}">{{ label }}</span>{% endfor %}</div>
+    <div class="project-layout">
+        <div>
+            <section class="panel editor">
+                <div class="section-head no-pad">
+                    <h2>Задачи проекта</h2>
+                    <span class="muted">{{ tasks|selectattr("completed")|list|length }} / {{ tasks|length }}</span>
+                </div>
+                {% for t in tasks %}<div class="task-row"><div><strong class="{{ 'completed' if t.completed }}">{{ t.title }}</strong><small class="{{ 'warning' if t.due < today and not t.completed }}">Срок {{ t.due }}{% if t.due < today and not t.completed %} · Просрочено{% endif %}</small></div>
+                {% if t.completed %}<span class="badge approved">Выполнено</span>{% elif user.role != "manager" %}<form method="post" action="/projects/{{ project.id }}/tasks/{{ t.id }}">{{ token(csrf) }}<button class="secondary">Готово</button></form>{% endif %}</div>{% endfor %}
+                {% if user.role != "manager" and project.stage != "done" %}<details><summary>Добавить задачу</summary><form class="stack" method="post" action="/projects/{{ project.id }}/tasks">{{ token(csrf) }}<label>Название<input name="title" required maxlength="160"></label><label>Срок<input type="date" name="due" required value="{{ project.deadline }}"></label><button>Добавить</button></form></details>{% endif %}
+            </section>
+            <section class="panel editor"><h2>Утверждённая спецификация</h2><div class="table-wrap"><table class="records"><thead><tr><th>Изделие / услуга</th><th>Количество</th><th>Цена</th></tr></thead><tbody>{% for i in items %}<tr><td>{{ i.title }}</td><td>{{ i.quantity }}</td><td class="number">{{ i.price|money }}</td></tr>{% endfor %}</tbody></table></div><div class="proposal-total"><span>С учётом скидки</span><strong>{{ project.total|money }}</strong></div></section>
+        </div>
+        <aside>
+            <section class="panel editor">
+                <h2>План исполнения</h2>
+                <dl>
+                    <dt>Координатор</dt>
+                    <dd>
+                        {{ project.coordinator }}
+                    </dd>
+                    <dt>Срок завершения</dt>
+                    <dd>
+                        {{ project.deadline }}
+                    </dd>
+                    <dt>Контакт клиента</dt>
+                    <dd>
+                        {{ project.contact }}<small>{{ project.phone }}</small>
+                    </dd>
+                </dl>
+                {% if user.role != "manager" and project.stage != "done" %}
+                    {% if paid < required %}<p class="hint">Ожидается предоплата. Для запуска требуется {{ required|money }}.</p>
+                {% elif project.stage=="installation" and tasks|rejectattr("completed")|list %}<p class="hint">Для завершения закройте все задачи.</p>
+                {% else %}<form method="post" action="/projects/{{ project.id }}/stage">{{ token(csrf) }}<input type="hidden" name="expected" value="{{ project.stage }}"><button>{{ 'Начать проектирование' if project.stage=='preparation' else 'Передать в производство' if project.stage=='design' else 'Перейти к монтажу' if project.stage=='production' else 'Завершить проект' }}</button></form>{% endif %}{% endif %}
+        {% if user.role != "coordinator" %}<a class="back"
+                                              href="/deals/{{ project.deal_id }}">Открыть сделку</a>{% endif %}</section>
+        <section class="panel editor">
+            <h2>Оплаты</h2>
+            <dl>
+                <dt>Получено</dt>
+                <dd class="payment-total">
+                    {{ paid|money }}
+                </dd>
+                <dt>Осталось</dt>
+                <dd>
+                    {{ (project.total-paid)|money }}
+                </dd>
+            </dl>
+            {% if user.role in ["leader","admin"] and paid < project.total %}<details><summary>Зарегистрировать платёж</summary><form class="stack"
+                                                                                                                                      method="post"
+                                                                                                                                      action="/projects/{{ project.id }}/payments">{{ token(csrf) }}<label>Сумма, ₽<input name="amount"
+                                                                                                                                                                                                                          type="number"
+                                                                                                                                                                                                                          step="0.01"
+                                                                                                                                                                                                                          min="0.01"
+                                                                                                                                                                                                                          max="{{ (project.total-paid)/100 }}"
+                                                                                                                                                                                                                          required></label><label>Номер платёжного документа<input name="reference" maxlength="120" required></label><button>Записать оплату</button></form></details>{% endif %}
+            {% for p in payments %}<div class="payment-row"><strong>{{ p.amount|money }}</strong><small>{{ p.reference }} · {{ p.created_at[:10] }}</small></div>{% endfor %}
+        </section>
+    </aside>
+</div>
+{% endblock %}

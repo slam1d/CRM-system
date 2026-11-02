@@ -1,0 +1,11 @@
+# Tested runtime dependencies on Python 3.14; install with pip install -r requirements.lock
+Django==5.2.20
+asgiref==3.13.0
+sqlparse==0.6.1
+psycopg==3.3.9
+psycopg-binary==3.3.9
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+python-dotenv==1.2.4
+gunicorn==25.3.0
+packaging==26.4

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "ticket_table.html" import ticket_table %}
+{% block title %}{{ record.name|default('Новый клиент') }} · Сервис CRM{% endblock %}
+{% block content %}
+<a class="back" href="/clients">← К клиентам</a>
+<header class="page-head">
+  <h1>{{ record.name|default('Новый клиент') }}</h1>
+  {% if client_id %}<a class="button" href="/ticket?client={{ client_id }}">Новая заявка</a>{% endif %}
+</header>
+<section class="panel editor">
+  <form class="stack" method="post" action="{{ '/client/' ~ client_id if client_id else '/client' }}">
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+    <label>Имя <input name="name" value="{{ record.name|default('') }}" required maxlength="120"></label>
+    <div class="columns">
+      <label>Телефон <input name="phone" type="tel" value="{{ record.phone|default('') }}" required minlength="3" maxlength="40"></label>
+      <label>Email <input name="email" type="email" value="{{ record.email|default('') }}" maxlength="254"></label>
+    </div>
+    <div><button>Сохранить клиента</button></div>
+  </form>
+</section>
+{% if client_id %}
+<h2>История заявок</h2>
+<section class="panel registry" aria-label="История заявок клиента">
+  {{ ticket_table(history, statuses, "У клиента пока нет заявок") }}
+</section>
+{% endif %}
+{% endblock %}

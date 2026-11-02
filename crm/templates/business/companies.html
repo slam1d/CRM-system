@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}<header class="page-head"><div><p class="eyebrow">КЛИЕНТСКАЯ БАЗА</p><h1>Компании</h1></div><a class="button" href="/deals/new">Создать сделку</a></header>
+<form class="filters">
+    <label class="search-label">
+        Поиск<input name="q"
+                    value="{{ q }}"
+                    placeholder="Компания или контактное лицо"></label><button class="secondary">Найти</button>
+</form>
+<div class="project-grid">{% for c in rows %}<section class="panel editor"><h2>{{ c.name }}</h2><p>{{ c.contact }}</p><p class="muted">{{ c.phone }}</p><a class="back" href="/deals?q={{ c.name|urlencode }}">Сделки компании</a></section>{% else %}<p class="empty">Компании не найдены.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<header class="page-head"><h1>API Форма CRM</h1></header>
+<section class="panel editor"><p>API использует сессию сотрудника после входа через /login.</p>
+<p><a href="/openapi.json">Скачать спецификацию OpenAPI</a></p>
+<table class="records"><thead><tr><th>Метод</th><th>Адрес</th><th>Назначение</th></tr></thead><tbody>
+<tr><td>GET</td><td>/api/deals</td><td>Доступные сотруднику сделки</td></tr>
+<tr><td>GET</td><td>/api/projects</td><td>Доступные сотруднику проекты</td></tr>
+<tr><td>GET</td><td>/api/session</td><td>CSRF-токен текущей сессии</td></tr>
+<tr><td>GET, POST</td><td>/api/tickets</td><td>Архив заявок, только администратор</td></tr>
+<tr><td>GET, PUT, DELETE</td><td>/api/tickets/{id}</td><td>Заявка, только администратор</td></tr>
+</tbody></table><p>Для POST, PUT, DELETE передавайте токен в заголовке X-CSRF-Token вместе с cookies сессии и CSRF. Для HTML-форм используется csrfmiddlewaretoken.</p>
+<p>Изменения сделок, предложений и проектов выполняются через формы приложения. Публичный API этих операций пока не реализован.</p></section>{% endblock %}

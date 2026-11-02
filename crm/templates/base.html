@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Форма · CRM{% endblock %}</title>
+        <link rel="stylesheet" href="/static/app.css">
+        <script src="/static/app.js" defer></script>
+    </head>
+    <body class="{{ 'workspace' if user else 'public' }}">
+        {% if user %}
+            <aside class="sidebar">
+                <a class="brand"
+                   href="/workspace">форма<span>.</span></a><span class="brand-sub">ПРОЕКТНАЯ МЕБЕЛЬ</span>
+                <button class="menu-toggle secondary"
+                        aria-controls="navigation"
+                        aria-expanded="false">Меню</button>
+                <nav id="navigation" aria-label="Основное меню">
+                    {% set links = [('/workspace', 'Рабочий стол')] %}
+                    {% if user.role != "coordinator" %}
+                        {% set links = links+[('/deals','Сделки'),('/companies','Клиенты')] %}
+                    {% endif %}
+                    {% set links = links+[('/projects','Проекты')] %}
+                    {% if user.role == "admin" %}
+                        {% set links = links+[('/staff','Сотрудники')] %}
+                    {% endif %}
+                    {% for url,label in links %}
+                        <a href="{{ url }}"
+                           {% if request.path.startswith(url) %}aria-current="page"{% endif %}>{{ label }}</a>
+                    {% endfor %}
+                </nav>
+                <div class="account">
+                    <span class="avatar">{{ user.name[0] }}</span><strong>{{ user.name }}</strong><span>{{ roles[user.role] }}</span>
+                    <form method="post" action="/logout">
+                        <input type="hidden"
+                               name="csrfmiddlewaretoken"
+                               value="{{ csrf }}"><button class="quiet">Выйти из аккаунта</button>
+                    </form>
+                </div>
+            </aside>
+        {% endif %}
+        <main id="main">
+            {% if user %}<div class="topbar"><span>{{ roles[user.role] }} / Рабочее пространство</span><span class="company-mark">Форма · B2B</span></div>{% endif %}
+            {% if request.GET.get("saved") == "1" %}<p class="notice"
+                                                                role="status">Изменения сохранены</p>{% endif %}
+            {% block content %}{% endblock %}
+        </main>
+    </body>
+</html>

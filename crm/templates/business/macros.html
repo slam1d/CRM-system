@@ -1,0 +1,40 @@
+{% macro token(csrf) %}
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+{% endmacro %}
+{% macro project_cards(projects, project_stages) %}
+    <div class="project-grid">
+        {% for p in projects %}
+            <a class="panel project-card" href="/projects/{{ p.id }}">
+                <div class="card-top"><span class="eyebrow">ПРОЕКТ № {{ p.id }}</span><span class="badge">{{ project_stages[p.stage] }}</span></div>
+                <h2>{{ p.title }}</h2>
+                <p class="muted">{{ p.company }}</p>
+                <div class="project-footer"><span>Срок {{ p.deadline }}</span><span>{{ p.remaining }} задач</span></div>
+                {% if p.overdue %}<span class="warning">{{ p.overdue }} просрочено</span>{% endif %}
+            </a>
+{% else %}<div class="panel empty">Назначенных проектов пока нет.</div>{% endfor %}
+    </div>
+{% endmacro %}
+{% macro deal_rows(rows,deal_stages,proposal_statuses) %}
+    <div class="table-wrap">
+        <table class="records">
+            <thead>
+                <tr>
+                    <th>Сделка / клиент</th>
+                    <th>Этап</th>
+                    <th>Предложение</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in rows %}
+                    <tr>
+                        <td><a href="/deals/{{ d.id }}">{{ d.title }}</a><small>{{ d.company }} · {{ d.owner }}</small></td>
+                        <td><span class="badge">{{ deal_stages[d.stage] }}</span></td>
+                        <td>{{ proposal_statuses.get(d.proposal_status,'Требуется расчёт') }}</td>
+                        <td class="number">{{ d.total|money if d.total else '—' }}</td>
+                    </tr>
+{% else %}<tr><td colspan="4" class="empty">Сделки не найдены.</td></tr>{% endfor %}
+    </tbody>
+    </table>
+    </div>
+{% endmacro %}

@@ -1,0 +1,19 @@
+{% macro ticket_table(rows, statuses, empty_message) %}
+{% if rows %}
+<table class="records">
+  <thead><tr><th scope="col">Заявка</th><th scope="col">Клиент</th><th scope="col">Статус</th><th scope="col">Ответственный</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td><span class="ticket-number">#{{ row.id }}</span><a href="/ticket/{{ row.id }}">{{ row.title }}</a></td>
+      <td data-label="Клиент"><a href="/client/{{ row.client_id }}">{{ row.client_name }}</a></td>
+      <td data-label="Статус"><span class="badge {{ row.status }}">{{ statuses[row.status] }}</span></td>
+      <td data-label="Ответственный">{{ row.assignee_name }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">{{ empty_message }}</p>
+{% endif %}
+{% endmacro %}

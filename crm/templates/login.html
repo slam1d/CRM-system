@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="login-layout">
+        <section class="login-intro">
+            <div class="brand">форма<span>.</span></div>
+            <p class="eyebrow">CRM ДЛЯ ПРОЕКТНОЙ МЕБЕЛИ</p>
+            <h1>
+                От первого разговора
+                <br>
+                до готового пространства.
+            </h1>
+            <p>Клиенты, согласования и исполнение проектов в одном рабочем пространстве.</p>
+            <div class="login-flow"><span>Продажи</span><span>Согласования</span><span>Исполнение</span></div>
+        </section>
+        <section class="panel login">
+            <h2>Вход в рабочее пространство</h2>
+            <p class="muted">Используйте учётную запись сотрудника.</p>
+            {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+            <form class="stack" method="post" action="/login">
+                <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+                <label>
+                    Email<input type="email"
+                                name="email"
+                                value="{{ email|default('') }}"
+                                required
+                                maxlength="254"
+                                autocomplete="username">
+                </label>
+                <label>
+                    Пароль<input type="password"
+                                 name="password"
+                                 required
+                                 maxlength="256"
+                                 autocomplete="current-password">
+                </label>
+                <button>Войти</button>
+            </form>
+        </section>
+    </div>
+{% endblock %}

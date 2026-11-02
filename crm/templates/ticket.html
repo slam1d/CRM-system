@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Заявка №' ~ ticket_id if ticket_id else 'Новая заявка' }} · Сервис CRM{% endblock %}
+{% block content %}
+<a class="back" href="/tickets">← К заявкам</a>
+<h1>{{ 'Заявка №' ~ ticket_id if ticket_id else 'Новая заявка' }}</h1>
+<section class="panel editor">
+{% if not clients %}
+  <p>Чтобы оформить заявку, сначала добавьте клиента.</p>
+  <a class="button" href="/client">Добавить клиента</a>
+{% else %}
+  <form class="stack" method="post" action="{{ '/ticket/' ~ ticket_id if ticket_id else '/ticket' }}">
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+    <label>Тема <input name="title" value="{{ ticket.title|default('') }}" required maxlength="160"></label>
+    <label>Описание <textarea name="description" rows="5" maxlength="4000">{{ ticket.description|default('') }}</textarea></label>
+    <div class="columns">
+      <label>Клиент <select name="client_id" required>
+        <option value="">Выберите клиента</option>
+        {% for client in clients %}<option value="{{ client.id }}" {% if ticket.client_id == client.id %}selected{% endif %}>{{ client.name }} · {{ client.phone }}</option>{% endfor %}
+      </select></label>
+      <label>Ответственный <select name="assignee_id" required>
+        {% for person in people %}<option value="{{ person.id }}" {% if ticket.assignee_id == person.id %}selected{% endif %}>{{ person.name }}{% if not person.active %} (заблокирован){% endif %}</option>{% endfor %}
+      </select></label>
+    </div>
+    {% if ticket_id %}<a href="/client/{{ ticket.client_id }}">Открыть карточку клиента</a>{% endif %}
+    <label>Статус <select name="status">
+      {% for key, label in statuses.items() %}<option value="{{ key }}" {% if ticket.status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>
+    <div><button>Сохранить заявку</button></div>
+  </form>
+{% endif %}
+{% if ticket_id and user.role == 'admin' %}
+  <form class="danger-zone" method="post" action="/ticket/{{ ticket_id }}/delete" data-confirm="Удалить эту заявку?">
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+    <button class="danger">Удалить заявку</button>
+  </form>
+{% endif %}
+</section>
+{% endblock %}

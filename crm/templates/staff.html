@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Сотрудники · Сервис CRM{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Сотрудники</h1></header>
+<section class="panel editor">
+  <h2>Новый сотрудник</h2>
+  <form class="stack" method="post" action="/staff">
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+    <div class="columns">
+      <label>Имя <input name="name" required maxlength="120"></label>
+      <label>Email <input name="email" type="email" required maxlength="254"></label>
+      <label>Пароль <input name="password" type="password" required minlength="12" maxlength="256" autocomplete="new-password"><small>Минимум 12 символов</small></label>
+      <label>Роль <select name="role">{% for key, label in roles.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+    </div>
+    <div><button>Создать учётную запись</button></div>
+  </form>
+</section>
+<h2>Учётные записи</h2>
+<div class="staff-list">
+{% for row in rows %}
+  <article class="panel staff-card">
+    <div><strong>{{ row.name }}</strong><span>{{ row.email }}</span></div>
+    {% if row.id == user.id %}
+      <p>{{ roles[row.role] }} · Вы</p>
+    {% else %}
+      <form class="filters" method="post" action="/staff/{{ row.id }}">
+        <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+        <label>Роль <select name="role">{% for key, label in roles.items() %}<option value="{{ key }}" {% if row.role == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+        <label>Доступ <select name="active"><option value="1" {% if row.active %}selected{% endif %}>Активен</option><option value="0" {% if not row.active %}selected{% endif %}>Заблокирован</option></select></label>
+        <button class="secondary">Сохранить</button>
+      </form>
+    {% endif %}
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

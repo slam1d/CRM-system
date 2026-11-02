@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Клиенты · Сервис CRM{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Клиенты</h1><a class="button" href="/client">Новый клиент</a></header>
+<section class="panel registry" aria-label="Список клиентов">
+  <form class="filters" action="/clients">
+    <label>Поиск <input name="q" value="{{ q }}" maxlength="160" placeholder="Имя или телефон"></label>
+    <button class="secondary">Найти</button>
+    {% if q %}<a href="/clients">Сбросить</a>{% endif %}
+  </form>
+  {% if rows %}
+  <table class="records">
+    <thead><tr><th scope="col">Имя</th><th scope="col">Телефон</th><th scope="col">Email</th></tr></thead>
+    <tbody>{% for row in rows %}
+      <tr><td><a href="/client/{{ row.id }}">{{ row.name }}</a></td><td data-label="Телефон">{{ row.phone }}</td><td data-label="Email">{{ row.email or '—' }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  {% else %}<p class="empty">Клиенты не найдены</p>{% endif %}
+</section>
+{% endblock %}

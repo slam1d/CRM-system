@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "business/macros.html" import deal_rows, project_cards %}
+{% block content %}
+    <header class="page-head"><div><p class="eyebrow">{{ 'ИСПОЛНЕНИЕ ПРОЕКТОВ' if user.role=='coordinator' else 'КОНТРОЛЬ КОМАНДЫ' if user.role in ['leader','admin'] else 'ЛИЧНОЕ РАБОЧЕЕ ПРОСТРАНСТВО' }}</p><h1>{{ 'Проекты под контролем' if user.role=='coordinator' else 'Решения на сегодня' if user.role in ['leader','admin'] else 'Мой рабочий день' }}</h1></div>{% if user.role=="manager" %}<a class="button" href="/deals/new">Новая сделка</a>{% endif %}</header>
+    {% if user.role=="coordinator" %}
+        <div class="metrics">
+            <div class="metric"><span>Мои проекты</span><strong>{{ projects|length }}</strong></div>
+            <div class="metric"><span>Открытые задачи</span><strong>{{ projects|sum(attribute='remaining') }}</strong></div>
+            <div class="metric"><span>Требуют внимания</span><strong>{{ projects|sum(attribute='overdue') }}</strong></div>
+        </div>
+        <section class="panel">
+            <div class="section-head">
+                <h2>Ближайшие задачи</h2>
+                <span class="muted">По сроку выполнения</span>
+            </div>
+        {% for t in tasks %}<a class="task-row" href="/projects/{{ t.project_id }}"><div><strong>{{ t.title }}</strong><small>{{ t.project_title }}</small></div><span class="{{ 'warning' if t.due < today else 'muted' }}">{{ t.due }}</span></a>{% else %}<p class="empty">Все задачи выполнены.</p>{% endfor %}</section>
+        <h2 class="section-title">Мои проекты</h2>
+        {{ project_cards(projects,project_stages) }}
+    {% else %}
+        <div class="metrics">
+            <div class="metric"><span>Активные сделки</span><strong>{{ active }}</strong></div>
+            <div class="metric"><span>В работе</span><strong class="amount">{{ volume|money }}</strong></div>
+            <div class="metric"><span>{{ 'Ждут моего решения' if user.role in ['leader','admin'] else 'На согласовании' }}</span><strong>{{ pending|length }}</strong></div>
+        </div>
+        {% if user.role in ["leader","admin"] %}
+            <section class="panel">
+                <div class="section-head">
+                    <div>
+                        <h2>Согласование предложений</h2>
+                        <p class="muted">Скидки выше 10% требуют вашего решения</p>
+                    </div>
+                    <span class="count">{{ pending|length }}</span>
+                </div>
+            {% for d in pending %}<div class="approval-row"><div><a href="/deals/{{ d.id }}">{{ d.title }}</a><small>{{ d.company }} · {{ d.owner }}</small></div><span class="warning">Скидка {{ d.discount }}%</span><strong>{{ d.total|money }}</strong><a class="button secondary" href="/deals/{{ d.id }}#proposal">Рассмотреть</a></div>{% else %}<p class="empty">Предложений на согласовании нет.</p>{% endfor %}</section>
+            <h2 class="section-title">Исполнение и оплаты</h2>
+            {{ project_cards(projects,project_stages) }}
+        {% else %}
+            <section class="panel focus-panel">
+                <div>
+                    <p class="eyebrow">СЛЕДУЮЩИЙ ШАГ</p>
+                    <h2>{{ 'Подготовьте коммерческое предложение' if deals|selectattr('stage', 'equalto', 'discovery')|list else 'Продолжите работу со сделками' }}</h2>
+                    <p class="muted">Уточните состав заказа и зафиксируйте договорённости в карточке клиента.</p>
+                </div>
+                <a class="button secondary" href="/deals">Открыть сделки</a>
+            </section>
+        {% endif %}
+        <section class="panel section-title">
+            <div class="section-head">
+                <h2>{{ 'Все сделки' if user.role in ['leader','admin'] else 'Мои сделки' }}</h2>
+                <a href="/deals">Воронка продаж</a>
+            </div>
+            {{ deal_rows(deals,deal_stages,proposal_statuses) }}
+        </section>
+    {% endif %}
+{% endblock %}
