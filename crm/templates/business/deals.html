@@ -8,7 +8,7 @@
         </div>
         <a class="button" href="/deals/new">Новая сделка</a>
     </header>
-    <form class="filters"><label class="search-label">Поиск<input name="q" value="{{ q }}" placeholder="Клиент или название сделки"></label><label>Этап<select name="stage"><option value="">Все этапы</option>{% for k,v in deal_stages.items() %}<option value="{{ k }}" {% if stage==k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label><button class="secondary">Найти</button>{% if q or stage %}<a href="/deals">Сбросить</a>{% endif %}</form>
+    <p><a href="?archive=0">Активные</a> · <a href="?archive=1">Архив</a></p><form class="filters"><input type="hidden" name="archive" value="{{ request.GET.get('archive','0') }}"><label class="search-label">Поиск<input name="q" value="{{ q }}" placeholder="Клиент или название сделки"></label><label>Этап<select name="stage"><option value="">Все этапы</option>{% for k,v in deal_stages.items() %}<option value="{{ k }}" {% if stage==k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label><button class="secondary">Найти</button>{% if q or stage %}<a href="/deals">Сбросить</a>{% endif %}</form>
     <div class="view-toggle" role="group" aria-label="Вид списка">
         <button type="button" class="secondary" data-view="board" aria-pressed="true">Доска</button><button type="button" class="quiet" data-view="table" aria-pressed="false">Таблица</button>
     </div>
@@ -25,4 +25,4 @@
     <section id="table" class="panel" hidden>
         {{ deal_rows(rows,deal_stages,proposal_statuses) }}
     </section>
-{% endblock %}
+{% include 'product/pagination.html' %}{% endblock %}

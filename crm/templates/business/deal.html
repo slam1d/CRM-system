@@ -8,16 +8,19 @@
         </div>
         <span class="badge large-badge">{{ deal_stages[deal.stage] }}</span>
     </header>
-    <div class="deal-layout">
-        <aside class="panel detail-meta"><h2>Клиент</h2><strong>{{ deal.company }}</strong><p>{{ deal.contact }}</p><p class="muted">{{ deal.phone }}</p><hr><dl><dt>Ответственный</dt><dd>{{ deal.owner }}</dd><dt>Создана</dt><dd>{{ deal.created_at[:10] }}</dd></dl>{% if project %}<a class="button secondary" href="/projects/{{ project.id }}">Открыть проект</a>{% endif %}</aside>
+    <div class="actions">{% if deal.stage not in ['won','lost'] and not deal.archived %}<a href="/deals/{{ deal.id }}/edit">Изменить сделку</a><a href="/tasks/new?deal={{ deal.id }}">Запланировать действие</a>{% else %}<form method="post" action="/archive/deal/{{ deal.id }}">{{ token(csrf) }}<input type="hidden" name="archived" value="{{ 0 if deal.archived else 1 }}"><button class="secondary">{{ 'Восстановить' if deal.archived else 'В архив' }}</button></form>{% endif %}</div><div class="deal-layout">
+        <aside class="panel detail-meta"><h2>Клиент</h2><strong><a href="/companies/{{ deal.company_id }}">{{ deal.company }}</a></strong><p>{{ deal.contact }}</p><p class="muted">{{ deal.phone }}</p><hr><dl><dt>Ответственный</dt><dd>{{ deal.owner }}</dd><dt>Создана</dt><dd>{{ deal.created_at[:10] }}</dd></dl>{% if project %}<a class="button secondary" href="/projects/{{ project.id }}">Открыть проект</a>{% endif %}</aside>
         <div class="detail-main">
+            {% if deal.note %}
+                <section class="panel editor"><h2>Примечание к сделке</h2><p>{{ deal.note }}</p></section>
+            {% endif %}
             {% if proposals %}
                 {% set latest = proposals[0] %}
                 <section class="panel editor" id="proposal">
                     <div class="section-head no-pad">
                         <div>
                             <p class="eyebrow">ПРЕДЛОЖЕНИЕ V{{ latest.version }}</p>
-                            <h2>Спецификация</h2>
+                            <h2>Спецификация</h2><a href="/deals/{{ deal.id }}/print/{{ latest.id }}" target="_blank" rel="noopener">Печатное предложение</a>
                         </div>
                         <span class="badge {{ latest.status }}">{{ proposal_statuses[latest.status] }}</span>
                     </div>
@@ -36,7 +39,7 @@
                                 <button name="decision" value="approved">Утвердить предложение</button><button class="secondary" name="decision" value="returned">Вернуть на доработку</button>
                             </div>
                         </form>
-            {% elif latest.status=="pending" %}<p class="hint">Предложение ожидает решения руководителя. После утверждения можно зафиксировать согласие клиента.</p>{% endif %}
+            {% elif latest.status=="pending" and deal.stage not in ["won","lost"] %}<p class="hint">Предложение ожидает решения руководителя. После утверждения можно зафиксировать согласие клиента.</p>{% endif %}
             {% if latest.status=="approved" and deal.stage not in ["won","lost"] %}
                 <details class="decision"><summary>Клиент принял предложение</summary><form class="stack" method="post" action="/deals/{{ deal.id }}/win">{{ token(csrf) }}<input type="hidden" name="proposal_id" value="{{ latest.id }}"><label>Координатор проекта<select name="coordinator_id" required><option value="">Выберите сотрудника</option>{% for c in coordinators %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label><label>Плановый срок завершения<input type="date" name="deadline" min="{{ today }}" required></label><label class="check-label"><input type="checkbox" name="confirmed" value="yes" required>Клиент подтвердил предложение v{{ latest.version }}</label><button>Закрыть сделку и создать проект</button></form></details>
             {% endif %}
@@ -52,7 +55,7 @@
                         <input type="hidden"
                                name="base_version"
                                value="{{ proposals[0].version if proposals else 0 }}">
-                        <p class="muted">Скидка выше 10% будет направлена руководителю.</p>
+                        <p class="muted">Скидка выше {{ policy.discount_limit }}% требует согласования руководителя.</p>
                         <div class="quote-lines">
                             {% if proposals %}
                                 {% set source = items[proposals[0].id] %}
@@ -92,7 +95,21 @@
                     </form>
                 </details>
             {% endif %}
-            {% if proposals|length > 1 %}<details class="panel editor"><summary>Предыдущие версии · {{ proposals|length - 1 }}</summary>{% for q in proposals[1:] %}<details class="past-version"><summary>v{{ q.version }} · {{ q.total|money }} · {{ proposal_statuses[q.status] }}</summary>{% for item in items[q.id] %}<p>{{ item.title }} · {{ item.quantity }} × {{ item.price|money }}</p>{% endfor %}<p class="muted">Скидка {{ q.discount }}% · {{ q.review_note }}</p></details>{% endfor %}</details>{% endif %}
+            {% if proposals|length > 1 %}
+                <details class="panel editor">
+                    <summary>Предыдущие версии · {{ proposals|length - 1 }}</summary>
+                    {% for previous in proposals[1:] %}
+                        <details class="past-version">
+                            <summary>v{{ previous.version }} · {{ previous.total|money }} · {{ proposal_statuses[previous.status] }}</summary>
+                            {% for item in items[previous.id] %}
+                                <p>{{ item.title }} · {{ item.quantity }} × {{ item.price|money }}</p>
+                            {% endfor %}
+                            <p class="muted">Скидка {{ previous.discount }}%{% if previous.review_note %} · {{ previous.review_note }}{% endif %}</p>
+                            <a href="/deals/{{ deal.id }}/print/{{ previous.id }}" target="_blank" rel="noopener">Печать версии {{ previous.version }}</a>
+                        </details>
+                    {% endfor %}
+                </details>
+            {% endif %}
             {% if deal.stage not in ["won","lost"] %}<details class="panel editor"><summary>Закрыть как проигранную</summary><form class="stack" method="post" action="/deals/{{ deal.id }}/lost">{{ token(csrf) }}<label>Причина отказа<textarea name="reason" required minlength="3" maxlength="500"></textarea></label><button class="danger">Закрыть сделку</button></form></details>{% endif %}
         </div>
         <aside class="panel history"><h2>История сделки</h2><form class="stack" method="post" action="/deals/{{ deal.id }}/comment">{{ token(csrf) }}<label>Договорённости<textarea name="message"

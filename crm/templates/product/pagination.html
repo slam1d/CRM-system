@@ -1,0 +1,3 @@
+{% if pages is defined %}<nav class="pagination" aria-label="Страницы"><span>Всего {{ pages.paginator.count }} · Страница {{ pages.number }} из {{ pages.paginator.num_pages }}</span>
+{% if pages.has_previous() %}<a class="button secondary" href="{{ page_url(request, pages.previous_page_number()) }}">Назад</a>{% endif %}
+{% if pages.has_next() %}<a class="button secondary" href="{{ page_url(request, pages.next_page_number()) }}">Далее</a>{% endif %}</nav>{% endif %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}<header class="page-head"><div><p class="eyebrow">РЕЗУЛЬТАТЫ КОМАНДЫ</p><h1>Аналитика</h1></div>{% if not form.errors %}<a class="button secondary" href="{{ export_url(request) }}">Скачать CSV</a>{% endif %}</header>
+<form class="filters" method="get" action="/analytics">
+    {% for field in form %}
+        <label>{{ field.label }}{{ field }}{{ field.errors }}</label>
+    {% endfor %}
+    <button>Применить</button>
+</form>
+{{ form.non_field_errors() }}
+{% if not form.errors %}
+<p class="muted">Сделки отобраны по дате создания. Оплаты и возвраты — по дате операции. Задолженность — на текущий момент по неотменённым проектам.</p>
+<div class="metrics"><div class="metric"><span>Сделок в периоде</span><strong>{{ total }}</strong></div><div class="metric"><span>Получено за вычетом возвратов</span><strong>{{ (received-returned)|money }}</strong></div><div class="metric"><span>Задолженность</span><strong>{{ debt|money }}</strong></div></div>
+<div class="columns"><section class="panel editor"><h2>Сделки по этапам</h2>{% for label,count in stages %}<div class="chart-row"><span>{{ label }}</span><meter min="0" max="{{ total or 1 }}" value="{{ count }}">{{ count }}</meter><strong>{{ count }}</strong></div>{% endfor %}</section><section class="panel editor"><h2>Причины отказов</h2>{% for r in reasons %}<div class="task-row"><span>{{ r.lost_reason or 'Не указана в старых данных' }}</span><strong>{{ r.count }}</strong></div>{% else %}<p>Отказов нет.</p>{% endfor %}<p>Возвраты за период {{ returned|money }}</p></section></div>
+<section class="panel editor"><h2>По менеджерам</h2><div class="table-wrap"><table class="records"><thead><tr><th>Менеджер</th><th>Сделок</th><th>Успешно</th><th>Проиграно</th><th>Доля успешных</th></tr></thead><tbody>{% for r in groups %}<tr><td>{{ r.owner__name }}</td><td>{{ r.count }}</td><td>{{ r.won }}</td><td>{{ r.lost }}</td><td>{{ '%.1f'|format(100*r.won/r.count) }}%</td></tr>{% endfor %}</tbody></table></div></section>
+{% endif %}
+{% endblock %}

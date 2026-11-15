@@ -27,7 +27,7 @@
                 <div class="section-head">
                     <div>
                         <h2>Согласование предложений</h2>
-                        <p class="muted">Скидки выше 10% требуют вашего решения</p>
+                        <p class="muted">Скидки выше {{ policy.discount_limit }}% требуют вашего решения</p>
                     </div>
                     <span class="count">{{ pending|length }}</span>
                 </div>
@@ -35,14 +35,7 @@
             <h2 class="section-title">Исполнение и оплаты</h2>
             {{ project_cards(projects,project_stages) }}
         {% else %}
-            <section class="panel focus-panel">
-                <div>
-                    <p class="eyebrow">СЛЕДУЮЩИЙ ШАГ</p>
-                    <h2>{{ 'Подготовьте коммерческое предложение' if deals|selectattr('stage', 'equalto', 'discovery')|list else 'Продолжите работу со сделками' }}</h2>
-                    <p class="muted">Уточните состав заказа и зафиксируйте договорённости в карточке клиента.</p>
-                </div>
-                <a class="button secondary" href="/deals">Открыть сделки</a>
-            </section>
+            <section class="panel editor"><div class="section-head"><h2>Следующие действия</h2><a href="/tasks">Все задачи и календарь</a></div>{% for task in sales_tasks %}<div class="task-row"><div><a href="/deals/{{ task.deal_id }}">{{ task.title }}</a><small>{{ task.deal.title }}</small></div><span class="{{ 'warning' if task.due.isoformat() < today }}">{{ task.due }}</span></div>{% else %}<p class="empty">Запланируйте следующий контакт в карточке сделки.</p>{% endfor %}</section>
         {% endif %}
         <section class="panel section-title">
             <div class="section-head">

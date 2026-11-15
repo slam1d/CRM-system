@@ -5,11 +5,11 @@
     <div class="project-grid">
         {% for p in projects %}
             <a class="panel project-card" href="/projects/{{ p.id }}">
-                <div class="card-top"><span class="eyebrow">ПРОЕКТ № {{ p.id }}</span><span class="badge">{{ project_stages[p.stage] }}</span></div>
+                <div class="card-top"><span class="eyebrow">ПРОЕКТ № {{ p.id }}</span><span class="badge">{{ 'Отменён' if p.cancelled else project_stages[p.stage] }}</span></div>
                 <h2>{{ p.title }}</h2>
                 <p class="muted">{{ p.company }}</p>
-                <div class="project-footer"><span>Срок {{ p.deadline }}</span><span>{{ p.remaining }} задач</span></div>
-                {% if p.overdue %}<span class="warning">{{ p.overdue }} просрочено</span>{% endif %}
+                <div class="project-footer"><span>Срок {{ p.deadline }}</span>{% if not p.cancelled %}<span>{{ p.remaining }} задач</span>{% endif %}</div>
+                {% if p.overdue and not p.cancelled %}<span class="warning">{{ p.overdue }} просрочено</span>{% endif %}
             </a>
 {% else %}<div class="panel empty">Назначенных проектов пока нет.</div>{% endfor %}
     </div>

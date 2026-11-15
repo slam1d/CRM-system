@@ -8,5 +8,5 @@
 <tr><td>GET</td><td>/api/session</td><td>CSRF-токен текущей сессии</td></tr>
 <tr><td>GET, POST</td><td>/api/tickets</td><td>Архив заявок, только администратор</td></tr>
 <tr><td>GET, PUT, DELETE</td><td>/api/tickets/{id}</td><td>Заявка, только администратор</td></tr>
-</tbody></table><p>Для POST, PUT, DELETE передавайте токен в заголовке X-CSRF-Token вместе с cookies сессии и CSRF. Для HTML-форм используется csrfmiddlewaretoken.</p>
+<tr><td>GET, POST</td><td>/api/companies</td><td>Компании с учётом роли</td></tr><tr><td>GET, PUT, DELETE</td><td>/api/companies/{id}</td><td>Карточка, изменение, удаление пустой компании</td></tr><tr><td>GET</td><td>/api/leads, /api/tasks</td><td>Обращения и задачи продаж</td></tr></tbody></table><p>Для POST, PUT, DELETE передавайте токен в заголовке X-CSRF-Token вместе с cookies сессии и CSRF. Для HTML-форм используется csrfmiddlewaretoken.</p>
 <p>Изменения сделок, предложений и проектов выполняются через формы приложения. Публичный API этих операций пока не реализован.</p></section>{% endblock %}

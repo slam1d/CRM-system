@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block content %}<header class="page-head"><div><p class="eyebrow">КЛИЕНТСКАЯ БАЗА</p><h1>Компании</h1></div><a class="button" href="/deals/new">Создать сделку</a></header>
-<form class="filters">
+{% block content %}<header class="page-head"><div><p class="eyebrow">КЛИЕНТСКАЯ БАЗА</p><h1>Компании</h1></div><a class="button" href="/companies/new">Новая компания</a></header>
+<p><a href="?archive=0">Активные</a> · <a href="?archive=1">Архив</a></p><form class="filters"><input type="hidden" name="archive" value="{{ request.GET.get('archive','0') }}">
     <label class="search-label">
         Поиск<input name="q"
                     value="{{ q }}"
                     placeholder="Компания или контактное лицо"></label><button class="secondary">Найти</button>
 </form>
-<div class="project-grid">{% for c in rows %}<section class="panel editor"><h2>{{ c.name }}</h2><p>{{ c.contact }}</p><p class="muted">{{ c.phone }}</p><a class="back" href="/deals?q={{ c.name|urlencode }}">Сделки компании</a></section>{% else %}<p class="empty">Компании не найдены.</p>{% endfor %}</div>{% endblock %}
+<div class="project-grid">{% for c in rows %}<section class="panel editor"><h2><a href="/companies/{{ c.id }}">{{ c.name }}</a></h2><p>{{ c.contact }}</p><p class="muted">{{ c.phone }}</p><a class="back" href="/deals?q={{ c.name|urlencode }}">Сделки компании</a></section>{% else %}<p class="empty">Компании не найдены.</p>{% endfor %}</div>{% include 'product/pagination.html' %}{% endblock %}

@@ -78,3 +78,68 @@ document.querySelectorAll(".proposal-form").forEach((form) => {
   form.addEventListener("input", recalculate);
   recalculate();
 });
+function showFormError(form, message) {
+  const summary = document.createElement("p");
+  summary.className = "form-errors";
+  summary.setAttribute("role", "alert");
+  summary.textContent = message;
+  form.prepend(summary);
+  summary.scrollIntoView({ block: "nearest" });
+}
+
+document.querySelectorAll('form[method="post"]').forEach((form) => {
+  form.addEventListener("submit", async (event) => {
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    if (form.dataset.sending) return;
+    form.dataset.sending = "1";
+
+    form.querySelectorAll(".form-errors, .field-error").forEach((node) => node.remove());
+    form.querySelectorAll("[aria-invalid]").forEach((node) => node.removeAttribute("aria-invalid"));
+
+    const body = new FormData(form);
+    if (event.submitter?.name) body.append(event.submitter.name, event.submitter.value);
+    const enabledButtons = form.querySelectorAll("button:enabled");
+    enabledButtons.forEach((button) => { button.disabled = true; });
+
+    try {
+      const response = await fetch(form.action || location.href, {
+        method: "POST",
+        body,
+        headers: { "X-Requested-With": "fetch" },
+      });
+      if (response.ok) {
+        if (response.redirected) location.assign(response.url);
+        else location.reload();
+        return;
+      }
+
+      let detail = "Не удалось сохранить. Проверьте данные и повторите попытку.";
+      const contentType = response.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
+        const data = await response.json();
+        detail = data.detail || detail;
+        for (const [name, errors] of Object.entries(data.fields || {})) {
+          const input = form.elements.namedItem(name);
+          if (!(input instanceof HTMLElement)) continue;
+          input.setAttribute("aria-invalid", "true");
+          const note = document.createElement("small");
+          note.className = "field-error";
+          note.textContent = errors.join(" ");
+          input.after(note);
+        }
+      } else {
+        const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+        detail = doc.querySelector(".error, .errorlist")?.textContent || detail;
+      }
+      showFormError(form, detail);
+    } catch {
+      showFormError(form, "Нет связи с сервером. Введённые данные сохранены в форме.");
+    } finally {
+      delete form.dataset.sending;
+      enabledButtons.forEach((button) => { button.disabled = false; });
+    }
+  });
+});
+
+document.querySelector("[data-print]")?.addEventListener("click", () => window.print());

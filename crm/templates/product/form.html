@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<a class="back" href="{{ back }}">Назад</a><header class="page-head"><h1>{{ title }}</h1></header>
+<section class="panel editor"><p class="muted">{{ hint }}</p><form method="post" class="stack" novalidate>
+<input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf }}">
+{{ form.non_field_errors() }}
+{% for field in form %}<label>{{ field.label }}{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</label>{% endfor %}
+<button>Сохранить</button></form></section>{% endblock %}

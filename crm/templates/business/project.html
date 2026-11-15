@@ -1,14 +1,17 @@
 {% extends "base.html" %}{% from "business/macros.html" import token %}
 {% block content %}
+    {% set active = project.stage != "done" and not project.cancelled and not project.archived %}
+    {% set can_execute = active and user.role != "manager" %}
     <a class="back" href="/projects">Все проекты</a>
     <header class="page-head">
         <div>
             <p class="eyebrow">ПРОЕКТ № {{ project.id }} · {{ project.company }}</p>
             <h1>{{ project.title }}</h1>
         </div>
-        <span class="badge large-badge">{{ project_stages[project.stage] }}</span>
+        <span class="badge large-badge">{{ 'Отменён' if project.cancelled else project_stages[project.stage] }}</span>
     </header>
-    <div class="steps">{% for k,label in project_stages.items() %}<span class="{{ 'current' if k==project.stage }}">{{ label }}</span>{% endfor %}</div>
+    {% if project.cancelled %}<p class="notice">Проект отменён. {{ project.cancellation_reason }}</p>{% endif %}
+{% if user.role in ['leader','admin'] %}<div class="actions"><a href="/assign/project/{{ project.id }}">Сменить координатора</a>{% if project.stage!='done' and not project.cancelled %}<a href="/projects/{{ project.id }}/cancel">Отменить проект</a>{% else %}<form method="post" action="/archive/project/{{ project.id }}">{{ token(csrf) }}<input type="hidden" name="archived" value="{{ 0 if project.archived else 1 }}"><button class="secondary">{{ 'Восстановить' if project.archived else 'В архив' }}</button></form>{% endif %}</div>{% endif %}<div class="steps">{% for k,label in project_stages.items() %}<span class="{{ 'current' if k==project.stage }}">{{ label }}</span>{% endfor %}</div>
     <div class="project-layout">
         <div>
             <section class="panel editor">
@@ -16,9 +19,9 @@
                     <h2>Задачи проекта</h2>
                     <span class="muted">{{ tasks|selectattr("completed")|list|length }} / {{ tasks|length }}</span>
                 </div>
-                {% for t in tasks %}<div class="task-row"><div><strong class="{{ 'completed' if t.completed }}">{{ t.title }}</strong><small class="{{ 'warning' if t.due < today and not t.completed }}">Срок {{ t.due }}{% if t.due < today and not t.completed %} · Просрочено{% endif %}</small></div>
-                {% if t.completed %}<span class="badge approved">Выполнено</span>{% elif user.role != "manager" %}<form method="post" action="/projects/{{ project.id }}/tasks/{{ t.id }}">{{ token(csrf) }}<button class="secondary">Готово</button></form>{% endif %}</div>{% endfor %}
-                {% if user.role != "manager" and project.stage != "done" %}<details><summary>Добавить задачу</summary><form class="stack" method="post" action="/projects/{{ project.id }}/tasks">{{ token(csrf) }}<label>Название<input name="title" required maxlength="160"></label><label>Срок<input type="date" name="due" required value="{{ project.deadline }}"></label><button>Добавить</button></form></details>{% endif %}
+                {% for t in tasks %}<div class="task-row"><div><strong class="{{ 'completed' if t.completed }}">{{ t.title }}</strong><small class="{{ 'warning' if active and t.due < today and not t.completed }}">Срок {{ t.due }}{% if active and t.due < today and not t.completed %} · Просрочено{% endif %}</small></div>
+                {% if t.completed %}<span class="badge approved">Выполнено</span>{% elif can_execute %}<form method="post" action="/projects/{{ project.id }}/tasks/{{ t.id }}">{{ token(csrf) }}<button class="secondary">Готово</button></form>{% endif %}</div>{% endfor %}
+                {% if can_execute %}<details><summary>Добавить задачу</summary><form class="stack" method="post" action="/projects/{{ project.id }}/tasks">{{ token(csrf) }}<label>Название<input name="title" required maxlength="160"></label><label>Срок<input type="date" name="due" required value="{{ project.deadline }}"></label><button>Добавить</button></form></details>{% endif %}
             </section>
             <section class="panel editor"><h2>Утверждённая спецификация</h2><div class="table-wrap"><table class="records"><thead><tr><th>Изделие / услуга</th><th>Количество</th><th>Цена</th></tr></thead><tbody>{% for i in items %}<tr><td>{{ i.title }}</td><td>{{ i.quantity }}</td><td class="number">{{ i.price|money }}</td></tr>{% endfor %}</tbody></table></div><div class="proposal-total"><span>С учётом скидки</span><strong>{{ project.total|money }}</strong></div></section>
         </div>
@@ -39,7 +42,7 @@
                         {{ project.contact }}<small>{{ project.phone }}</small>
                     </dd>
                 </dl>
-                {% if user.role != "manager" and project.stage != "done" %}
+                {% if can_execute %}
                     {% if paid < required %}<p class="hint">Ожидается предоплата. Для запуска требуется {{ required|money }}.</p>
                 {% elif project.stage=="installation" and tasks|rejectattr("completed")|list %}<p class="hint">Для завершения закройте все задачи.</p>
                 {% else %}<form method="post" action="/projects/{{ project.id }}/stage">{{ token(csrf) }}<input type="hidden" name="expected" value="{{ project.stage }}"><button>{{ 'Начать проектирование' if project.stage=='preparation' else 'Передать в производство' if project.stage=='design' else 'Перейти к монтажу' if project.stage=='production' else 'Завершить проект' }}</button></form>{% endif %}{% endif %}
@@ -57,7 +60,7 @@
                     {{ (project.total-paid)|money }}
                 </dd>
             </dl>
-            {% if user.role in ["leader","admin"] and paid < project.total %}<details><summary>Зарегистрировать платёж</summary><form class="stack"
+            {% if user.role in ["leader","admin"] and paid < project.total and not project.cancelled and not project.archived %}<details><summary>Зарегистрировать платёж</summary><form class="stack"
                                                                                                                                       method="post"
                                                                                                                                       action="/projects/{{ project.id }}/payments">{{ token(csrf) }}<label>Сумма, ₽<input name="amount"
                                                                                                                                                                                                                           type="number"
@@ -65,8 +68,8 @@
                                                                                                                                                                                                                           min="0.01"
                                                                                                                                                                                                                           max="{{ (project.total-paid)/100 }}"
                                                                                                                                                                                                                           required></label><label>Номер платёжного документа<input name="reference" maxlength="120" required></label><button>Записать оплату</button></form></details>{% endif %}
-            {% for p in payments %}<div class="payment-row"><strong>{{ p.amount|money }}</strong><small>{{ p.reference }} · {{ p.created_at[:10] }}</small></div>{% endfor %}
+            {% for p in payments %}<div class="payment-row"><strong>{{ p.amount|money }}</strong><small>{{ p.reference }} · {{ p.created_at[:10] }}</small>{% if user.role in ["leader","admin"] %}<a href="/projects/{{ project.id }}/refund/{{ p.id }}">Возврат</a>{% endif %}</div>{% endfor %}
         </section>
-    </aside>
+    <section class="panel editor"><h2>Возвраты</h2>{% for payment in refunds %}{% for r in payment.refunds.all() %}<p>{{ r.amount|money }} · {{ r.reference }}<br>{{ r.reason }}</p>{% endfor %}{% else %}<p class="muted">Возвратов нет.</p>{% endfor %}</section></aside>
 </div>
 {% endblock %}

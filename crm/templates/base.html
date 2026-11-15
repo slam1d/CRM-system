@@ -18,11 +18,12 @@
                 <nav id="navigation" aria-label="Основное меню">
                     {% set links = [('/workspace', 'Рабочий стол')] %}
                     {% if user.role != "coordinator" %}
-                        {% set links = links+[('/deals','Сделки'),('/companies','Клиенты')] %}
+                        {% set links = links+[('/leads','Обращения'),('/deals','Сделки'),('/companies','Клиенты'),('/tasks','Задачи')] %}
                     {% endif %}
                     {% set links = links+[('/projects','Проекты')] %}
+                    {% if user.role in ["leader","admin"] %}{% set links = links+[("/analytics","Аналитика")] %}{% endif %}
                     {% if user.role == "admin" %}
-                        {% set links = links+[('/staff','Сотрудники')] %}
+                        {% set links = links+[('/staff','Сотрудники'),('/settings','Настройки'),('/audit','Журнал')] %}
                     {% endif %}
                     {% for url,label in links %}
                         <a href="{{ url }}"
@@ -31,7 +32,7 @@
                 </nav>
                 <div class="account">
                     <span class="avatar">{{ user.name[0] }}</span><strong>{{ user.name }}</strong><span>{{ roles[user.role] }}</span>
-                    <form method="post" action="/logout">
+                    <a href="/password">Сменить пароль</a><form method="post" action="/logout">
                         <input type="hidden"
                                name="csrfmiddlewaretoken"
                                value="{{ csrf }}"><button class="quiet">Выйти из аккаунта</button>
