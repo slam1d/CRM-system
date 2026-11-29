@@ -1,2 +1,4 @@
--r requirements.txt
+-r requirements.lock
 playwright>=1.50,<2
+ruff>=0.9,<1
+coverage>=7.6,<8

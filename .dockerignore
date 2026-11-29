@@ -1,0 +1,11 @@
+.git
+.env
+.venv
+data
+__pycache__
+*.pyc
+.coverage
+.ruff_cache
+staticfiles
+submission
+docs/screenshots

@@ -9,3 +9,4 @@ MarkupSafe==3.0.4
 python-dotenv==1.2.4
 gunicorn==25.3.0
 packaging==26.4
+whitenoise==6.12.0
