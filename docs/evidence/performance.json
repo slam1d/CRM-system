@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "environment": "Локальный сервер Django и PostgreSQL. Один авторизованный клиент выполняет 30 последовательных запросов к каждому ресурсу.",
+  "results": {
+    "/api/deals": {
+      "samples": 30,
+      "mean_ms": 8.79,
+      "p95_ms": 10.0
+    },
+    "/api/projects": {
+      "samples": 30,
+      "mean_ms": 7.68,
+      "p95_ms": 8.61
+    },
+    "/api/companies": {
+      "samples": 30,
+      "mean_ms": 6.17,
+      "p95_ms": 7.45
+    }
+  }
+}

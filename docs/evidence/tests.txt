@@ -1,0 +1,70 @@
+Creating test database for alias 'default' ('test_crm_review')...
+
+Found 29 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, contenttypes, crm, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying crm.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying crm.0002_alter_proposal_status_alter_user_username... OK
+  Applying crm.0003_company_archived_company_note_deal_archived_and_more... OK
+test_failed_import_rolls_back_all_rows (tests.test_import.ImportTests.test_failed_import_rolls_back_all_rows) ... ok
+test_import_preserves_every_source_field_and_sequences (tests.test_import.ImportTests.test_import_preserves_every_source_field_and_sequences) ... ok
+test_nonempty_destination_is_protected (tests.test_import.ImportTests.test_nonempty_destination_is_protected) ... ok
+test_analytics_print_and_audit (tests.test_product.ProductTests.test_analytics_print_and_audit) ... <venv>\Lib\site-packages\django\core\handlers\base.py:61: UserWarning: No directory at: .\staticfiles\
+  mw_instance = middleware(adapted_handler)
+ok
+test_api_crud_and_csrf (tests.test_product.ProductTests.test_api_crud_and_csrf) ... ok
+test_archived_company_cannot_be_selected_for_new_deal (tests.test_product.ProductTests.test_archived_company_cannot_be_selected_for_new_deal) ... ok
+test_cancelled_project_leaves_coordinator_work_queue (tests.test_product.ProductTests.test_cancelled_project_leaves_coordinator_work_queue) ... ok
+test_company_contact_crud_and_access (tests.test_product.ProductTests.test_company_contact_crud_and_access) ... ok
+test_company_transfer_includes_deals_and_tasks (tests.test_product.ProductTests.test_company_transfer_includes_deals_and_tasks) ... ok
+test_inline_errors_and_pagination (tests.test_product.ProductTests.test_inline_errors_and_pagination) ... ok
+test_lead_conversion_rejection_deletion (tests.test_product.ProductTests.test_lead_conversion_rejection_deletion) ... ok
+test_offer_versions_and_current_discount_rule_on_deal_card (tests.test_product.ProductTests.test_offer_versions_and_current_discount_rule_on_deal_card) ... ok
+test_password_change_keeps_current_session (tests.test_product.ProductTests.test_password_change_keeps_current_session) ... ok
+test_policy_applies_only_to_new_snapshots (tests.test_product.ProductTests.test_policy_applies_only_to_new_snapshots) ... ok
+test_refunds_cancel_and_archive (tests.test_product.ProductTests.test_refunds_cancel_and_archive) ... ok
+test_tasks_calendar_and_scoping (tests.test_product.ProductTests.test_tasks_calendar_and_scoping) ... ok
+test_demo_repeatability_and_pages (tests.test_workflow.WorkflowTests.test_demo_repeatability_and_pages) ... ok
+test_duplicate_proposal_and_validation (tests.test_workflow.WorkflowTests.test_duplicate_proposal_and_validation) ... ok
+test_full_workflow_and_retries (tests.test_workflow.WorkflowTests.test_full_workflow_and_retries) ... ok
+test_legacy_api_and_csrf_header (tests.test_workflow.WorkflowTests.test_legacy_api_and_csrf_header) ... ok
+test_lost_comment_and_completed_task_idempotency (tests.test_workflow.WorkflowTests.test_lost_comment_and_completed_task_idempotency) ... ok
+test_payment_limits_and_reference_conflict (tests.test_workflow.WorkflowTests.test_payment_limits_and_reference_conflict) ... ok
+test_review_approval_and_client_confirmation (tests.test_workflow.WorkflowTests.test_review_approval_and_client_confirmation) ... ok
+test_scoped_pages_apis_and_mutations (tests.test_workflow.WorkflowTests.test_scoped_pages_apis_and_mutations) ... ok
+test_staff_access_password_upgrade_and_login (tests.test_workflow.WorkflowTests.test_staff_access_password_upgrade_and_login) ... ok
+test_concurrent_lead_conversion (tests.test_product.ProductConcurrencyTests.test_concurrent_lead_conversion) ... ok
+test_concurrent_payments_cannot_overpay (tests.test_workflow.ConcurrencyTests.test_concurrent_payments_cannot_overpay) ... ok
+test_concurrent_proposal_versions (tests.test_workflow.ConcurrencyTests.test_concurrent_proposal_versions) ... ok
+test_concurrent_wins_create_one_project (tests.test_workflow.ConcurrencyTests.test_concurrent_wins_create_one_project) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 26.946s
+
+OK
+Destroying test database for alias 'default' ('test_crm_review')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).

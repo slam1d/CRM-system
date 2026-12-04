@@ -1,0 +1,23 @@
+Name                                           Stmts   Miss  Cover   Missing
+----------------------------------------------------------------------------
+crm\__init__.py                                    0      0   100%
+crm\admin.py                                      17      3    82%   28, 31, 34
+crm\constants.py                                   6      0   100%
+crm\forms.py                                      85      5    94%   32, 46, 52-54
+crm\hashers.py                                    17      4    76%   19-20, 23-24
+crm\jinja.py                                      19      0   100%
+crm\legacy_views.py                              107     45    58%   19, 22, 25, 33-40, 58-66, 69-70, 87-88, 95, 97-98, 107-126
+crm\management\commands\__init__.py                0      0   100%
+crm\management\commands\import_sqlite.py          75      9    88%   51, 63, 100, 109, 125, 128-132
+crm\management\commands\seed_demo.py              34      1    97%   23
+crm\management\commands\seed_product_demo.py      23      0   100%
+crm\models.py                                    173      0   100%
+crm\policy.py                                      4      0   100%
+crm\product_forms.py                              61      0   100%
+crm\product_services.py                           88     15    83%   53, 57, 66-74, 87, 94-95, 106, 108
+crm\product_views.py                             366     38    90%   87, 109, 113, 142, 145, 150, 154, 168, 175, 186-193, 200, 202, 210, 228, 238, 250, 275, 287, 291, 317, 352, 355, 357, 374-375, 378-379, 384, 478, 489, 514
+crm\selectors.py                                  38      0   100%
+crm\services.py                                  185      9    95%   75-76, 92, 101, 161, 248, 265, 300-301
+crm\views.py                                     189     11    94%   60, 83, 89, 96, 104-105, 215, 283, 324, 344, 354
+----------------------------------------------------------------------------
+TOTAL                                           1487    140    91%

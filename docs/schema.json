@@ -1,0 +1,1102 @@
+[
+  {
+    "name": "User",
+    "table": "staff",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "password",
+        "column": "password",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "last_login",
+        "column": "last_login",
+        "type": "DateTimeField",
+        "null": true,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "is_superuser",
+        "column": "is_superuser",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "first_name",
+        "column": "first_name",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "last_name",
+        "column": "last_name",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "is_staff",
+        "column": "is_staff",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "is_active",
+        "column": "is_active",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "date_joined",
+        "column": "date_joined",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "username",
+        "column": "username",
+        "type": "CharField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "email",
+        "column": "email",
+        "type": "CharField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "name",
+        "column": "name",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "role",
+        "column": "role",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Company",
+    "table": "companies",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "archived",
+        "column": "archived",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "note",
+        "column": "note",
+        "type": "TextField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "name",
+        "column": "name",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "contact",
+        "column": "contact",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "email",
+        "column": "email",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "phone",
+        "column": "phone",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "owner",
+        "column": "owner_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      }
+    ]
+  },
+  {
+    "name": "Deal",
+    "table": "deals",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "archived",
+        "column": "archived",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "lost_reason",
+        "column": "lost_reason",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "closed_at",
+        "column": "closed_at",
+        "type": "DateTimeField",
+        "null": true,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "company",
+        "column": "company_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Company"
+      },
+      {
+        "name": "owner",
+        "column": "owner_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "title",
+        "column": "title",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "stage",
+        "column": "stage",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "note",
+        "column": "note",
+        "type": "TextField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "created_at",
+        "column": "created_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Proposal",
+    "table": "proposals",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "deal",
+        "column": "deal_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Deal"
+      },
+      {
+        "name": "version",
+        "column": "version",
+        "type": "PositiveIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "discount",
+        "column": "discount",
+        "type": "PositiveSmallIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "total",
+        "column": "total",
+        "type": "BigIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "status",
+        "column": "status",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "review_note",
+        "column": "review_note",
+        "type": "TextField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "created_at",
+        "column": "created_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "ProposalItem",
+    "table": "proposal_items",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "proposal",
+        "column": "proposal_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Proposal"
+      },
+      {
+        "name": "title",
+        "column": "title",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "quantity",
+        "column": "quantity",
+        "type": "PositiveIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "price",
+        "column": "price",
+        "type": "BigIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Project",
+    "table": "projects",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "archived",
+        "column": "archived",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "cancelled",
+        "column": "cancelled",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "cancellation_reason",
+        "column": "cancellation_reason",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "deposit_percent",
+        "column": "deposit_percent",
+        "type": "PositiveSmallIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "deal",
+        "column": "deal_id",
+        "type": "OneToOneField",
+        "null": false,
+        "unique": true,
+        "related": "Deal"
+      },
+      {
+        "name": "proposal",
+        "column": "proposal_id",
+        "type": "OneToOneField",
+        "null": false,
+        "unique": true,
+        "related": "Proposal"
+      },
+      {
+        "name": "coordinator",
+        "column": "coordinator_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "stage",
+        "column": "stage",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "deadline",
+        "column": "deadline",
+        "type": "DateField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "ProjectTask",
+    "table": "project_tasks",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "project",
+        "column": "project_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Project"
+      },
+      {
+        "name": "title",
+        "column": "title",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "due",
+        "column": "due",
+        "type": "DateField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "completed",
+        "column": "completed",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Payment",
+    "table": "payments",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "project",
+        "column": "project_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Project"
+      },
+      {
+        "name": "amount",
+        "column": "amount",
+        "type": "BigIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "reference",
+        "column": "reference",
+        "type": "CharField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "author",
+        "column": "author_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "created_at",
+        "column": "created_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Event",
+    "table": "events",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "deal",
+        "column": "deal_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Deal"
+      },
+      {
+        "name": "author",
+        "column": "author_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "message",
+        "column": "message",
+        "type": "TextField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "created_at",
+        "column": "created_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "AppSetting",
+    "table": "app_settings",
+    "fields": [
+      {
+        "name": "key",
+        "column": "key",
+        "type": "CharField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "value",
+        "column": "value",
+        "type": "TextField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Client",
+    "table": "clients",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "name",
+        "column": "name",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "phone",
+        "column": "phone",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "email",
+        "column": "email",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Ticket",
+    "table": "tickets",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "client",
+        "column": "client_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Client"
+      },
+      {
+        "name": "assignee",
+        "column": "assignee_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "title",
+        "column": "title",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "description",
+        "column": "description",
+        "type": "TextField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "status",
+        "column": "status",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "created_at",
+        "column": "created_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Contact",
+    "table": "contacts",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "company",
+        "column": "company_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Company"
+      },
+      {
+        "name": "name",
+        "column": "name",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "position",
+        "column": "position",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "phone",
+        "column": "phone",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "email",
+        "column": "email",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "SalesTask",
+    "table": "sales_tasks",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "owner",
+        "column": "owner_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "deal",
+        "column": "deal_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Deal"
+      },
+      {
+        "name": "title",
+        "column": "title",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "due",
+        "column": "due",
+        "type": "DateField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "completed",
+        "column": "completed",
+        "type": "BooleanField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Lead",
+    "table": "leads",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "title",
+        "column": "title",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "company_name",
+        "column": "company_name",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "contact",
+        "column": "contact",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "phone",
+        "column": "phone",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "source",
+        "column": "source",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "note",
+        "column": "note",
+        "type": "TextField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "owner",
+        "column": "owner_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "status",
+        "column": "status",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "deal",
+        "column": "deal_id",
+        "type": "OneToOneField",
+        "null": true,
+        "unique": true,
+        "related": "Deal"
+      },
+      {
+        "name": "created_at",
+        "column": "created_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "AuditLog",
+    "table": "audit_log",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "actor",
+        "column": "actor_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "action",
+        "column": "action",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "object_type",
+        "column": "object_type",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "object_id",
+        "column": "object_id",
+        "type": "BigIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "detail",
+        "column": "detail",
+        "type": "TextField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "created_at",
+        "column": "created_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "Refund",
+    "table": "refunds",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "payment",
+        "column": "payment_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Payment"
+      },
+      {
+        "name": "amount",
+        "column": "amount",
+        "type": "BigIntegerField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "reference",
+        "column": "reference",
+        "type": "CharField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "reason",
+        "column": "reason",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "author",
+        "column": "author_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "User"
+      },
+      {
+        "name": "created_at",
+        "column": "created_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  },
+  {
+    "name": "StageChange",
+    "table": "stage_changes",
+    "fields": [
+      {
+        "name": "id",
+        "column": "id",
+        "type": "BigAutoField",
+        "null": false,
+        "unique": true,
+        "related": null
+      },
+      {
+        "name": "deal",
+        "column": "deal_id",
+        "type": "ForeignKey",
+        "null": false,
+        "unique": false,
+        "related": "Deal"
+      },
+      {
+        "name": "stage",
+        "column": "stage",
+        "type": "CharField",
+        "null": false,
+        "unique": false,
+        "related": null
+      },
+      {
+        "name": "changed_at",
+        "column": "changed_at",
+        "type": "DateTimeField",
+        "null": false,
+        "unique": false,
+        "related": null
+      }
+    ]
+  }
+]
